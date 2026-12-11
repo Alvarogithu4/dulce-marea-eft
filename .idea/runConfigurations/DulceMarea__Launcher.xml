@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="DulceMarea (Launcher)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="cl.duoc.dulcemarea.Launcher" />
+    <module name="dulce-marea" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,0 +1,12 @@
+target/
+# .idea/ se incluye para compartir la configuración de IntelliJ (workspace.xml se ignora dentro de .idea/.gitignore)
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbactions.xml
+nb-configuration.xml
+.DS_Store
+Thumbs.db
+*.log
