@@ -1,0 +1,200 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #FFF9F5;
+    -fx-focus-color: #C85A7C;
+    -fx-faint-focus-color: #C85A7C22;
+}
+
+.label {
+    -fx-text-fill: #3A262D;
+}
+
+.encabezado {
+    -fx-background-color: #5B2C3F;
+    -fx-padding: 14 20 14 20;
+}
+.encabezado .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+.encabezado .badge-regla {
+    -fx-background-color: #7D3F57;
+    -fx-text-fill: #FFE8EF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 12;
+}
+
+.titulo-seccion {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #5B2C3F;
+}
+
+.button {
+    -fx-background-color: #C85A7C;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #AD4466;
+}
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+.boton-secundario {
+    -fx-background-color: #7C656D;
+}
+.boton-secundario:hover {
+    -fx-background-color: #634F56;
+}
+.boton-eliminar {
+    -fx-background-color: #C93B3B;
+}
+.boton-eliminar:hover {
+    -fx-background-color: #A82E2E;
+}
+
+.text-field, .combo-box-base {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #DEC8CE;
+    -fx-border-radius: 6;
+}
+.text-field:focused, .combo-box-base:focused {
+    -fx-border-color: #C85A7C;
+}
+.check-box:selected .box {
+    -fx-background-color: #C85A7C;
+}
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.scroll-formulario {
+    -fx-background-color: transparent;
+    -fx-background: #FFF9F5;
+}
+
+.barra-acciones {
+    -fx-background-color: #F7ECEE;
+    -fx-border-color: #E6D3D8;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 20 12 20;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #DEC8CE;
+    -fx-border-radius: 6;
+}
+.table-view .column-header-background {
+    -fx-background-color: #5B2C3F;
+}
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #5B2C3F;
+    -fx-border-color: #70394F;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Estilos diferenciados por estado del pedido */
+.table-row-cell.fila-recibido {
+    -fx-background-color: #EBF4FF;
+}
+.table-row-cell.fila-preparacion {
+    -fx-background-color: #FFF4D6;
+}
+.table-row-cell.fila-listo {
+    -fx-background-color: #DFF5E7;
+}
+.table-row-cell.fila-entregado {
+    -fx-background-color: #ECE9EB;
+}
+.table-row-cell.fila-entregado .table-cell {
+    -fx-text-fill: #6F5F66;
+}
+/* La fila seleccionada siempre se ve rosada con texto blanco, sea cual sea su estado */
+.table-row-cell:selected,
+.table-row-cell.fila-recibido:selected,
+.table-row-cell.fila-preparacion:selected,
+.table-row-cell.fila-listo:selected,
+.table-row-cell.fila-entregado:selected {
+    -fx-background-color: #C85A7C;
+}
+.table-row-cell:selected .table-cell,
+.table-row-cell.fila-entregado:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+.indicadores {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #DEC8CE;
+    -fx-border-radius: 6;
+    -fx-padding: 9 14 9 14;
+}
+.indicador {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #5B2C3F;
+}
+
+.panel-detalle {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #DEC8CE;
+    -fx-border-radius: 6;
+    -fx-padding: 8 12 8 12;
+}
+
+.detalle-cliente {
+    -fx-text-fill: #5B2C3F;
+    -fx-font-size: 12.5px;
+    -fx-padding: 2 4 2 4;
+}
+
+.mensaje {
+    -fx-padding: 8 12 8 12;
+    -fx-border-width: 1;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+.mensaje-exito {
+    -fx-background-color: #E4F6EC;
+    -fx-border-color: #49A875;
+}
+.mensaje-exito, .mensaje-exito .text {
+    -fx-text-fill: #1A5C38;
+}
+.mensaje-info {
+    -fx-background-color: #F4EAF0;
+    -fx-border-color: #C69EB0;
+}
+.mensaje-info, .mensaje-info .text {
+    -fx-text-fill: #5B2C3F;
+}
+.mensaje-error {
+    -fx-background-color: #FDECEC;
+    -fx-border-color: #D98C8C;
+}
+.mensaje-error, .mensaje-error .text {
+    -fx-text-fill: #8C1D1D;
+}
+
+/* Botón para pasar el pedido al estado siguiente */
+.boton-avanzar {
+    -fx-background-color: #3E7C5A;
+}
+.boton-avanzar:hover {
+    -fx-background-color: #33684B;
+}
