@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.dulcemarea.controller.FormularioController"
+      stylesheets="@estilos.css" prefWidth="680" prefHeight="680">
+
+    <HBox styleClass="encabezado" alignment="CENTER_LEFT">
+        <Label fx:id="lblTitulo" text="Registrar nuevo pedido"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-formulario">
+        <VBox spacing="14">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+
+            <!-- Sección 1: Datos generales del pedido -->
+            <Label text="Datos generales del pedido" styleClass="titulo-seccion"/>
+            <GridPane hgap="12" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="215" minWidth="215" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tipo de pedido:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Código del pedido:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: TOR-0001, CUP-0010 o MES-0245"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Descripción (máx. 100):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDescripcion" promptText="Detalle general del encargo"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Fecha de entrega:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dpFechaEntrega" maxWidth="Infinity" editable="false"
+                            promptText="Elige una fecha posterior a hoy"
+                            GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Cantidad de invitados (1-300):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtInvitados" promptText="Entre 1 y 300"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Estado del pedido:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <!-- Sección 2: Datos específicos según tipo -->
+            <Label text="Características específicas del tipo" styleClass="titulo-seccion"/>
+
+            <!-- Panel Torta -->
+            <GridPane fx:id="panelTorta" hgap="12" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="215" minWidth="215" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Tamaño de la torta:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTamano" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Cantidad de pisos (1-3):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPisos" promptText="Entre 1 y 3"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Mensaje (opcional, máx. 40):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMensajeTorta" promptText="Ej: Feliz Cumpleaños Sofía"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Panel Caja de cupcakes -->
+            <GridPane fx:id="panelCupcakes" hgap="12" vgap="10" visible="false" managed="false">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="215" minWidth="215" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Cantidad de unidades (6-48):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtUnidades" promptText="Entre 6 y 48 unidades"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Cobertura:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCobertura" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Panel Mesa de dulces -->
+            <GridPane fx:id="panelMesaDulces" hgap="12" vgap="10" visible="false" managed="false">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="215" minWidth="215" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Cantidad de variedades (3-12):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtVariedades" promptText="Entre 3 y 12 variedades"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Tipo de montaje:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbMontaje" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="16" alignment="CENTER_LEFT" styleClass="indicadores">
+                <Label fx:id="lblPrecioEstimado" styleClass="indicador" minWidth="-Infinity" text="Precio estimado: —"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblDecoracionPreview" wrapText="true"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Sección 3: Cliente asociado -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Cliente asociado" styleClass="titulo-seccion"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <CheckBox fx:id="chkNuevoCliente" text="Registrar cliente nuevo"/>
+            </HBox>
+
+            <GridPane fx:id="panelClienteExistente" hgap="12" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="215" minWidth="215" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Seleccionar cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCliente" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <GridPane fx:id="panelClienteNuevo" hgap="12" vgap="10" visible="false" managed="false">
+                <columnConstraints>
+                    <ColumnConstraints prefWidth="215" minWidth="215" hgrow="NEVER"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="RUT cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRutNuevo" promptText="Ej: 15432890-4"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreNuevo" promptText="Nombre y apellidos"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefonoNuevo" promptText="Ej: 912345678"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </ScrollPane>
+
+    <!-- Mensaje de error fuera del ScrollPane: siempre visible sobre los botones -->
+    <Label fx:id="lblErrorFormulario" maxWidth="Infinity" wrapText="true" visible="false" managed="false">
+        <VBox.margin>
+            <Insets top="6" right="20" bottom="6" left="20"/>
+        </VBox.margin>
+    </Label>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="barra-acciones">
+        <Button text="Cancelar" styleClass="boton-secundario" onAction="#onCancelar"/>
+        <Button fx:id="btnGuardar" text="Guardar pedido" onAction="#onGuardar"/>
+    </HBox>
+</VBox>
